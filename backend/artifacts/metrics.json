@@ -1,0 +1,224 @@
+{
+  "model_version": "xgboost-20261204",
+  "selected_model": "xgboost",
+  "trained_at": "2026-12-04T15:14:27.293439+00:00",
+  "data": {
+    "source": "SYNTHETIC",
+    "rows": 8000,
+    "train": 4800,
+    "selection": 800,
+    "calibration": 1200,
+    "test": 1200,
+    "split": "chronological"
+  },
+  "comparison": {
+    "linear_regression": {
+      "selection": {
+        "mae": 0.9366212364260775,
+        "rmse": 1.2223005831807594,
+        "r2": 0.9089493138152734,
+        "mape": 0.9444595329220582
+      },
+      "test": {
+        "mae": 0.9864930968381771,
+        "rmse": 1.2689505871302371,
+        "r2": 0.9171877334316235,
+        "mape": 0.9947319889695674
+      }
+    },
+    "random_forest": {
+      "selection": {
+        "mae": 0.8911620661236177,
+        "rmse": 1.1855730988326245,
+        "r2": 0.9143388583810851,
+        "mape": 0.8974995403146616
+      },
+      "test": {
+        "mae": 0.9150247135122569,
+        "rmse": 1.2377634591032272,
+        "r2": 0.9212082830581487,
+        "mape": 0.9214081483973195
+      }
+    },
+    "xgboost": {
+      "selection": {
+        "mae": 0.7608452664173692,
+        "rmse": 0.9995531491111801,
+        "r2": 0.9391109821766691,
+        "mape": 0.7667932185130802
+      },
+      "test": {
+        "mae": 0.804823869454548,
+        "rmse": 1.0569709116592978,
+        "r2": 0.9425445381076187,
+        "mape": 0.8101032254085556
+      }
+    }
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "method": "split conformal, Mondrian by liquidity bucket",
+    "q_global": 1.6728537587630257,
+    "q_bucket": {
+      "low": 1.8888500343341263,
+      "mid": 1.668924573813399,
+      "high": 1.3478779812427177
+    }
+  },
+  "coverage": {
+    "nominal": 0.9,
+    "global_quantile": {
+      "coverage": 0.8916666666666667,
+      "avg_width": 3.3457075175260513,
+      "by_liquidity": {
+        "low": {
+          "n": 347,
+          "coverage": 0.8760806916426513,
+          "avg_width": 3.3457075175260518
+        },
+        "mid": {
+          "n": 523,
+          "coverage": 0.8795411089866156,
+          "avg_width": 3.345707517526051
+        },
+        "high": {
+          "n": 330,
+          "coverage": 0.9272727272727272,
+          "avg_width": 3.3457075175260513
+        }
+      },
+      "by_rating": {
+        "AAA": {
+          "n": 103,
+          "coverage": 0.8737864077669902,
+          "avg_width": 3.345707517526053
+        },
+        "AA": {
+          "n": 256,
+          "coverage": 0.91015625,
+          "avg_width": 3.3457075175260513
+        },
+        "A": {
+          "n": 359,
+          "coverage": 0.8913649025069638,
+          "avg_width": 3.3457075175260518
+        },
+        "BBB": {
+          "n": 319,
+          "coverage": 0.8714733542319749,
+          "avg_width": 3.3457075175260518
+        },
+        "BB": {
+          "n": 114,
+          "coverage": 0.9035087719298246,
+          "avg_width": 3.3457075175260518
+        },
+        "B": {
+          "n": 49,
+          "coverage": 0.9387755102040817,
+          "avg_width": 3.3457075175260513
+        }
+      }
+    },
+    "mondrian_by_liquidity_SERVED": {
+      "coverage": 0.8775,
+      "avg_width": 3.288463746380744,
+      "by_liquidity": {
+        "low": {
+          "n": 347,
+          "coverage": 0.8904899135446686,
+          "avg_width": 3.7777000686682527
+        },
+        "mid": {
+          "n": 523,
+          "coverage": 0.8776290630975143,
+          "avg_width": 3.337849147626798
+        },
+        "high": {
+          "n": 330,
+          "coverage": 0.8636363636363636,
+          "avg_width": 2.6957559624854355
+        }
+      },
+      "by_rating": {
+        "AAA": {
+          "n": 103,
+          "coverage": 0.8640776699029126,
+          "avg_width": 3.2727097193924424
+        },
+        "AA": {
+          "n": 256,
+          "coverage": 0.8984375,
+          "avg_width": 3.266433160722013
+        },
+        "A": {
+          "n": 359,
+          "coverage": 0.8774373259052924,
+          "avg_width": 3.311088625029967
+        },
+        "BBB": {
+          "n": 319,
+          "coverage": 0.8526645768025078,
+          "avg_width": 3.294246032463469
+        },
+        "BB": {
+          "n": 114,
+          "coverage": 0.8947368421052632,
+          "avg_width": 3.2588600353555623
+        },
+        "B": {
+          "n": 49,
+          "coverage": 0.9183673469387755,
+          "avg_width": 3.3021461355611677
+        }
+      }
+    }
+  },
+  "global_importance": [
+    {
+      "feature": "previous_price",
+      "mean_abs_shap": 2.028637647628784
+    },
+    {
+      "feature": "coupon_rate",
+      "mean_abs_shap": 1.2090588808059692
+    },
+    {
+      "feature": "peer_spread",
+      "mean_abs_shap": 0.7137356400489807
+    },
+    {
+      "feature": "rating_code",
+      "mean_abs_shap": 0.3051517605781555
+    },
+    {
+      "feature": "liquidity_score",
+      "mean_abs_shap": 0.2340790033340454
+    },
+    {
+      "feature": "benchmark_yield",
+      "mean_abs_shap": 0.2077929973602295
+    },
+    {
+      "feature": "modified_duration",
+      "mean_abs_shap": 0.16750416159629822
+    },
+    {
+      "feature": "time_to_maturity",
+      "mean_abs_shap": 0.12438502162694931
+    },
+    {
+      "feature": "days_since_trade",
+      "mean_abs_shap": 0.07031621783971786
+    },
+    {
+      "feature": "market_volatility",
+      "mean_abs_shap": 0.025071682408452034
+    },
+    {
+      "feature": "sector_code",
+      "mean_abs_shap": 0.02423873543739319
+    }
+  ],
+  "note": "Synthetic data: metrics demonstrate the pipeline, not real-market accuracy."
+}

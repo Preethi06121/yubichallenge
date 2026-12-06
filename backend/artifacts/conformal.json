@@ -1,0 +1,14 @@
+{
+  "alpha": 0.1,
+  "method": "split conformal, Mondrian by liquidity bucket",
+  "q_global": 1.6728537587630257,
+  "q_bucket": {
+    "low": 1.8888500343341263,
+    "mid": 1.668924573813399,
+    "high": 1.3478779812427177
+  },
+  "liq_edges": [
+    0.35,
+    0.65
+  ]
+}
